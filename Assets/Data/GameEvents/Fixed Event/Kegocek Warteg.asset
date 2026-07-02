@@ -35,10 +35,13 @@ MonoBehaviour:
     eventNominalCashOption: 15000
   eventSuccessSprite: {fileID: -4288344199647211769, guid: 9909fe6f5fc6996479caba1e414ff44d, type: 3}
   eventSuccessDescription: Driver makan dan semangat lagi
-  eventGainXpAmount: 15
+  eventSuccessGainXpAmount: 15
   eventGainCashAmount: 0
   eventSuccessMood: 3
   eventFailedSprite: {fileID: -4288344199647211769, guid: 9909fe6f5fc6996479caba1e414ff44d, type: 3}
   eventFailedDescription: 'Keasikan makan sampai lupa waktu dan jadinya kekenyangan
     dan waktu kebuang banyak '
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 0
+  eventFailTimePenaltyMinutes: 15
   eventFailedMood: 5

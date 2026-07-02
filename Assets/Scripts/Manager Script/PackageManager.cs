@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.Rendering.ReloadAttribute;
+using System.Collections;
 
 public enum CourierState
 {
@@ -102,10 +102,17 @@ public class PackageManager : MonoBehaviour
             activeLocations.Add(nextPackage.addressLocation);
 
             // Trigger Event ke PaketSpawner dan kirimkan datanya
-            EventHandler.WhenRequestSpawn(nextPackage);
+            StartCoroutine(PackageSpawnWaitRandomize(nextPackage));
 
             currentActivePackages++;
         }
+    }
+
+    private IEnumerator PackageSpawnWaitRandomize(SOAddress nextPackage)
+    {
+        float randomNum = UnityEngine.Random.Range(0f, 3f); 
+        yield return new WaitForSeconds(randomNum);
+        EventHandler.WhenRequestSpawn(nextPackage);
     }
 
     // =========================================================
