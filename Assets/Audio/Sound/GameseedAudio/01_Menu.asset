@@ -17,11 +17,11 @@ MonoBehaviour:
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 5c91430e70dc57840b577ecc0f6b2a1a, type: 3}
-    Volume: 0.45
+    Volume: 0.3
     Delay: 0
     StartPosition: 0
     EndPosition: 1.24
-    FadeIn: 0.009
+    FadeIn: 0
     FadeOut: 0
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: b14aba152e217a2438b9a580c2a8bb5a, type: 2}
@@ -32,10 +32,10 @@ MonoBehaviour:
   <TransitionTime>k__BackingField: 0
   <SpatialSetting>k__BackingField: {fileID: 0}
   <Priority>k__BackingField: 128
-  <Pitch>k__BackingField: 1
-  <PitchRandomRange>k__BackingField: 0
+  <Pitch>k__BackingField: 1.4000001
+  <PitchRandomRange>k__BackingField: 0.39999998
   <VolumeRandomRange>k__BackingField: 0
-  <RandomFlags>k__BackingField: 0
+  <RandomFlags>k__BackingField: 1
   <Flags>k__BackingField: 0
   SeamlessTransitionType: 0
   TransitionTempo:

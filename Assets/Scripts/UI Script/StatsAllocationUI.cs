@@ -25,6 +25,11 @@ public class StatsAllocationUI : MonoBehaviour
     public Button confirmButton;
     public GameObject statsAllocationPanel;
 
+    [Header("XP Component")]
+    [SerializeField] private TMP_Text expText;
+    [SerializeField] private Image expBarFill;
+    [SerializeField] private TMP_Text levelText;
+
     private Dictionary<PlayerStats, int> tempStats;
     private Dictionary<PlayerStats, int> confirmedStats;
 
@@ -32,6 +37,18 @@ public class StatsAllocationUI : MonoBehaviour
 
     private const int MIN_STAT = 1;
     private const int MAX_STAT = 10;
+
+    private void OnEnable()
+    {
+        EventHandler.OnXPChanged += UpdateExpUI;
+        EventHandler.OnLevelUp += UpdateLevelUI;
+    }
+
+    private void OnDisable()
+    {
+        EventHandler.OnXPChanged += UpdateExpUI;
+        EventHandler.OnLevelUp += UpdateLevelUI;
+    }
 
     private void Start()
     {
@@ -154,6 +171,18 @@ public class StatsAllocationUI : MonoBehaviour
 
         Debug.Log("Stats Confirmed!");
         UpdateUI();
+    }
+
+    public void UpdateExpUI(int currentExp, int _, int maxExp)
+    {
+        int expShow = Mathf.RoundToInt(currentExp);
+        expText.text = $"{expShow}/{maxExp}";
+        expBarFill.fillAmount = (float)currentExp / maxExp;
+    }
+
+    public void UpdateLevelUI(int currentLevel)
+    {
+        levelText.text = currentLevel.ToString();
     }
 
     public void OpenStatsAllocationUI()

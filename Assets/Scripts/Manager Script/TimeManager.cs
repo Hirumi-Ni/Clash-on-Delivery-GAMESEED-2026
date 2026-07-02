@@ -159,4 +159,30 @@ public class TimeManager : MonoBehaviour
         int displayedMinute = (Minute / 10) * 10;
         return $"{Hour:00}:{displayedMinute:00}";
     }
+
+    public void AdvanceTime(float minutes)
+    {
+        if (minutes <= 0) return;
+
+        currentTime += minutes / 60f;
+
+        if (currentTime >= endHour)
+        {
+            currentTime = endHour;
+            EndShift();
+            return;
+        }
+
+        if (Hour != lastHour)
+        {
+            lastHour = Hour;
+            OnHourChanged?.Invoke(Hour);
+        }
+
+        if (Minute != lastMinute)
+        {
+            lastMinute = Minute;
+            OnMinuteChanged?.Invoke(Minute);
+        }
+    }
 }

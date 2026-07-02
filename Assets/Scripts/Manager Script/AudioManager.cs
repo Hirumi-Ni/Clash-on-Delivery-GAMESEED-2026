@@ -17,7 +17,10 @@ public enum SoundType
     Fail,
     Shift_Overview,
     Motor_Revving,
-    Motor_Moving
+    Motor_Moving,
+    _empty14,
+    _empty15,
+    Package_Success
 }
 
 public class AudioManager : MonoBehaviour
@@ -36,6 +39,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private SoundID soundShift_Overview;
     [SerializeField] private SoundID soundMotor_Revving;
     [SerializeField] private SoundID soundMotor_Moving;
+    [SerializeField] private SoundID soundPackage_Success;
 
     private Dictionary<SoundType, SoundID> soundMappingDictionary;
 
@@ -58,8 +62,9 @@ public class AudioManager : MonoBehaviour
             { SoundType.Fail, soundFail },
             { SoundType.Shift_Overview, soundShift_Overview }, 
             { SoundType.Motor_Revving, soundMotor_Revving }, 
-            { SoundType.Motor_Moving, soundMotor_Moving }, //kurang sound 04, sama 06, ntar nunggu GDnya aja
-            
+            { SoundType.Motor_Moving, soundMotor_Moving }, 
+            { SoundType.Package_Success, soundPackage_Success } 
+            //kurang sound dan bgm lainnya, ntar nunggu GDnya aja
         };
     }
 
@@ -68,7 +73,7 @@ public class AudioManager : MonoBehaviour
         if (soundMappingDictionary.TryGetValue(sound, out SoundID id))
             BroAudio.Play(id);
         else
-            Debug.Log($"Enum SoundType '{sound}' gk ada!");
+            Debug.Log($"Enum SoundType '{sound}' gk ada");
     }
 
     public void StopAudio(SoundType sound)

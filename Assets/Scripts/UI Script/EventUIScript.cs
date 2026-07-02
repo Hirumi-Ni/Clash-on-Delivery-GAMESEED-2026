@@ -1,10 +1,7 @@
 using DG.Tweening;
 using System.Globalization;
 using TMPro;
-using UnityEditor.PackageManager;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.XR;
 using UnityEngine.UI;
 
 public class EventUIScript : MonoBehaviour
@@ -20,13 +17,15 @@ public class EventUIScript : MonoBehaviour
     [Header("Success Event")]
     [SerializeField] Image eventSuccessSprite;
     [SerializeField] TMP_Text eventSuccessDescription;
-    [SerializeField] TMP_Text eventGainXpAmount;
+    [SerializeField] TMP_Text eventSuccessGainXpAmount;
     [SerializeField] TMP_Text eventGainCashAmount;
 
     [Header("Failed Event")]
     [SerializeField] Image eventFailedSprite;
     [SerializeField] TMP_Text eventFailedDescription;
+    [SerializeField] TMP_Text eventFailedGainXpAmount;
     [SerializeField] TMP_Text eventLoseCashAmount;
+    [SerializeField] TMP_Text eventTimePenalty;
 
     [Header("Event UI Template Prefab")]
     [SerializeField] GameObject eventModalPrefab;
@@ -50,13 +49,15 @@ public class EventUIScript : MonoBehaviour
         //event berhasil
         eventSuccessSprite.sprite = gameEvent.eventSuccessSprite;
         eventSuccessDescription.text = gameEvent.eventSuccessDescription;
-        eventGainXpAmount.text = gameEvent.eventGainXpAmount.ToString("'+'# 'Exp'");
+        eventSuccessGainXpAmount.text = gameEvent.eventSuccessGainXpAmount.ToString("'+'# 'Exp'");
         eventGainCashAmount.text = $"+{gameEvent.eventGainCashAmount.ToString("C", new CultureInfo("id-ID"))}";
 
         //event gagal
         eventFailedSprite.sprite = gameEvent.eventFailedSprite;
         eventFailedDescription.text = gameEvent.eventFailedDescription;
-        eventLoseCashAmount.text = $"-Rp0 (ntar edit lagi klo udah fix nominal cashnya)";
+        eventFailedGainXpAmount.text = gameEvent.eventFailGainXpAmount.ToString("'+'# 'Exp'");
+        eventLoseCashAmount.text = $"-{gameEvent.eventLoseCashAmount.ToString("C", new CultureInfo("id-ID"))}";
+        eventTimePenalty.text = $"Waktu Terbuang {gameEvent.eventFailTimePenaltyMinutes} menit!";
     }
 
     public void SetupOptions(SOGameEvents eventData, GameEventController eventController)
@@ -65,6 +66,9 @@ public class EventUIScript : MonoBehaviour
         {
             if (i < eventData.eventOptions.Length)
             {
+                eventTextOption[i].gameObject.SetActive(true);
+                eventGameobjectOption[i].SetActive(true);
+
                 SOGameEvents.EventOption currentOption = eventData.eventOptions[i];
                 Button btn = eventGameobjectOption[i].GetComponent<Button>();
                 btn.onClick.RemoveAllListeners();
@@ -84,7 +88,7 @@ public class EventUIScript : MonoBehaviour
                         break;
                     case OptionType.AutoSuccess:
                         eventTextOption[i].text = currentOption.eventTextOption;
-                        btn.onClick.AddListener(EventSuccessUI);
+                        btn.onClick.AddListener(() => EventSuccessUI(false));
                         break;
                     case OptionType.AutoFail:
                         eventTextOption[i].text = currentOption.eventTextOption;
@@ -105,7 +109,7 @@ public class EventUIScript : MonoBehaviour
         int percentage = eventController.CalculateStatsPercentage(currentOption.eventStatsNeeded);
         bool success = eventController.CalculateSuccessChance(percentage);
         Debug.Log(success);
-        if (success) EventSuccessUI();
+        if (success) EventSuccessUI(false);
         else EventFailedUI();
     }
 
@@ -122,14 +126,25 @@ public class EventUIScript : MonoBehaviour
             return;
         }
         e.SpendMoney(option.eventNominalCashOption);
-        EventSuccessUI();
+
+        EventSuccessUI(true);
     }
 
-    public void EventSuccessUI() //gk tau dah dobel dobel tak biarain aja, soalnya yang dibawah juga dipake buat ngeclose modalnya
+    public void EventSuccessUI(bool SpendMoney) //gk tau dah dobel dobel tak biarain aja, soalnya yang dibawah juga dipake buat ngeclose modalnya
     {
         OpenUI(eventSuccessPrefab);
         CloseUI(eventNormalPrefab);
-        EventHandler.WhenEventSuccess(eventData.eventGainXpAmount, eventData.eventGainCashAmount);
+
+        if(SpendMoney)
+        {
+            eventGainCashAmount.text = "";
+            EventHandler.WhenEventSuccess(eventData.eventSuccessGainXpAmount, 0);
+        }
+        else
+        {
+            EventHandler.WhenEventSuccess(eventData.eventSuccessGainXpAmount, eventData.eventGainCashAmount);
+        }
+
         EmotionManager.instance.ChangeEmotion(eventData.eventSuccessMood);
 
         AudioManager.instance.PlayAudio(SoundType.Success);
@@ -139,6 +154,14 @@ public class EventUIScript : MonoBehaviour
     {
         OpenUI(eventFailedPrefab);
         CloseUI(eventNormalPrefab);
+
+        EventHandler.WhenEventSuccess(eventData.eventFailGainXpAmount, -1 * eventData.eventLoseCashAmount);
+
+        if (eventData.eventFailTimePenaltyMinutes > 0)
+        {
+            TimeManager.Instance.AdvanceTime(eventData.eventFailTimePenaltyMinutes);
+        }
+
         EmotionManager.instance.ChangeEmotion(eventData.eventFailedMood);
 
         AudioManager.instance.PlayAudio(SoundType.Fail);

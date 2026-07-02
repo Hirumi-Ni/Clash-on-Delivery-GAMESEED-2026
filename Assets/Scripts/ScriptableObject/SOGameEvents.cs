@@ -19,7 +19,7 @@ public class SOGameEvents : ScriptableObject
     [ListDrawerSettings(ShowFoldout = true, DefaultExpandedState = true, ShowIndexLabels = true, DraggableItems = true, NumberOfItemsPerPage = 5)]
     public EventOption[] eventOptions = new EventOption[4];
 
-   //hasil event
+    //hasil event success
     [TabGroup("Result", "Success")]
     [PreviewField(60)]
     [Title("Success Event")]
@@ -33,7 +33,7 @@ public class SOGameEvents : ScriptableObject
     [HorizontalGroup("Result/Success/Rewards")]
     [LabelText("XP")]
     [MinValue(0)]
-    public int eventGainXpAmount;
+    public int eventSuccessGainXpAmount;
 
     [TabGroup("Result", "Success")]
     [HorizontalGroup("Result/Success/Rewards")]
@@ -46,6 +46,7 @@ public class SOGameEvents : ScriptableObject
     [LabelText("Mood")]
     public PlayerEmotions eventSuccessMood;
 
+    //hasil event gagal
     [TabGroup("Result", "Failure")]
     [PreviewField(60)]
     [Title("Fail Event")]
@@ -54,6 +55,24 @@ public class SOGameEvents : ScriptableObject
     [TabGroup("Result", "Failure")]
     [TextArea(3, 5)]
     public string eventFailedDescription;
+
+    [TabGroup("Result", "Failure")]
+    [HorizontalGroup("Result/Failure/Rewards")]
+    [LabelText("XP")]
+    [MinValue(0)]
+    public int eventFailGainXpAmount;
+
+    [TabGroup("Result", "Failure")]
+    [HorizontalGroup("Result/Failure/Rewards")]
+    [LabelText("Cash")]
+    [SuffixLabel("Rp", Overlay = true)]
+    [MinValue(0)]
+    public int eventLoseCashAmount;
+
+    [TabGroup("Result", "Failure")]
+    [LabelText("Time Penalty (minutes)")]
+    [MinValue(0)]
+    public int eventFailTimePenaltyMinutes;
 
     [TabGroup("Result", "Failure")]
     [LabelText("Mood")]
