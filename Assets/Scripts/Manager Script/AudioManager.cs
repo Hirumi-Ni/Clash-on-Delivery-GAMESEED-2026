@@ -19,7 +19,7 @@ public enum SoundType
     Motor_Revving,
     Motor_Moving,
     _empty14,
-    _empty15,
+    BGM,
     Package_Success
 }
 
@@ -40,6 +40,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private SoundID soundMotor_Revving;
     [SerializeField] private SoundID soundMotor_Moving;
     [SerializeField] private SoundID soundPackage_Success;
+    [SerializeField] private SoundID soundBGM;
 
     private Dictionary<SoundType, SoundID> soundMappingDictionary;
 
@@ -63,9 +64,14 @@ public class AudioManager : MonoBehaviour
             { SoundType.Shift_Overview, soundShift_Overview }, 
             { SoundType.Motor_Revving, soundMotor_Revving }, 
             { SoundType.Motor_Moving, soundMotor_Moving }, 
-            { SoundType.Package_Success, soundPackage_Success } 
-            //kurang sound dan bgm lainnya, ntar nunggu GDnya aja
+            { SoundType.Package_Success, soundPackage_Success },
+            { SoundType.BGM, soundBGM } 
         };
+    }
+
+    private void Start()
+    {
+        PlayAudio(SoundType.BGM);
     }
 
     public void PlayAudio(SoundType sound)

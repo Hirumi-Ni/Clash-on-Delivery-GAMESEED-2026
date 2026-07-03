@@ -56,7 +56,7 @@ public class EventUIScript : MonoBehaviour
         eventFailedDescription.text = gameEvent.eventFailedDescription;
         eventFailedGainXpAmount.text = gameEvent.eventFailGainXpAmount.ToString("'+'# 'Exp'");
         eventLoseCashAmount.text = $"-{gameEvent.eventLoseCashAmount.ToString("C", new CultureInfo("id-ID"))}";
-        eventTimePenalty.text = $"Waktu Terbuang {gameEvent.eventFailTimePenaltyMinutes} menit!";
+        eventTimePenalty.text = $"{gameEvent.eventFailTimePenaltyMinutes} minutes wasted!";
     }
 
     public void SetupOptions(SOGameEvents eventData, GameEventController eventController)
@@ -78,7 +78,7 @@ public class EventUIScript : MonoBehaviour
                 {
                     case OptionType.StatCheck:
                         int percentage = eventController.CalculateStatsPercentage(currentOption.eventStatsNeeded);
-                        eventTextOption[i].text = $"{currentOption.eventTextOption} ({percentage}%)";
+                        eventTextOption[i].text = $"{currentOption.eventTextOption}";
                         btn.onClick.AddListener(() => CheckOptionSuccess(currentOption, eventController, eventData));
                         break;
                     case OptionType.BayarDuit:
@@ -118,7 +118,7 @@ public class EventUIScript : MonoBehaviour
         if (e.CurrentMoney < option.eventNominalCashOption)
         {
             string originalText = optionText.text;
-            optionText.text = "Duit Kamu Tidak Cukup!";
+            optionText.text = "You don't have enough cash!";
             optionText.DOKill();
             DOVirtual.DelayedCall(1f, () => optionText.text = originalText);
             Debug.Log("[EventUIScript] Uang tidak mencukupi!");

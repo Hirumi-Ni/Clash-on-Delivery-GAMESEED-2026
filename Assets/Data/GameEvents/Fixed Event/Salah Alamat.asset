@@ -25,12 +25,17 @@ MonoBehaviour:
     optionType: 0
     eventStatsNeeded: 4
     eventNominalCashOption: 0
-  - eventTextOption: 
+  - eventTextOption: 'Search for Mr. Hendro''s house yourself without assistance
+      [Intelligent]'
     optionType: 0
-    eventStatsNeeded: 0
+    eventStatsNeeded: 3
     eventNominalCashOption: 0
-  - eventTextOption: 
-    optionType: 0
+  - eventTextOption: Pay an Ojek to guide you
+    optionType: 1
+    eventStatsNeeded: 0
+    eventNominalCashOption: 15000
+  - eventTextOption: Leave the package behind and go back to hub
+    optionType: 3
     eventStatsNeeded: 0
     eventNominalCashOption: 0
   eventSuccessSprite: {fileID: 6687945718050287651, guid: 8318d18f561fc634d85287c8dc3a8a80, type: 3}

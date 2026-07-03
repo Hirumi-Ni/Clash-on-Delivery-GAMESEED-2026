@@ -59,12 +59,12 @@ public class LevelManager : MonoBehaviour
     private void LevelUp()
     {
         currentLevel++;
-
         if (StatsManager.instance != null)
         {
             StatsManager.instance.AddPendingPoints(statPointsPerLevel);
         }
 
+        AudioManager.instance.PlayAudio(SoundType.Upgrade);
         EventHandler.WhenLevelUp(currentLevel);
     }
 }
