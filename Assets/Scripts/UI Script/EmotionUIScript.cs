@@ -15,7 +15,9 @@ public class EmotionUIScript : MonoBehaviour
 
     [SerializeField] TMP_Text emotionTextTemplate;
     [SerializeField] Image emotionSpriteTemplate;
-    [SerializeField] GameObject emotionHudBackground;
+    [SerializeField] Image emotionHudBackground;
+
+    private Tween colorTween;
 
     private void OnEnable()
     {
@@ -51,5 +53,11 @@ public class EmotionUIScript : MonoBehaviour
 
         emotionTextTemplate.text = emotionText[index];
         emotionSpriteTemplate.sprite = emotionSprite[index];
+
+        if (emotionHudBackground != null && emotionColor.Length > index)
+        {
+            colorTween?.Kill();
+            colorTween = emotionHudBackground.DOColor(emotionColor[index], .5f);
+        }
     }
 }

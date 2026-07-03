@@ -195,8 +195,8 @@ public class StatsAllocationUI : MonoBehaviour
             confirmedStats[stat] = StatsManager.instance.GetBaseStats(stat);
         }
 
-        statsAllocationPanel.SetActive(true);
         Time.timeScale = 0;
+        statsAllocationPanel.SetActive(true);
         UpdateUI();
     }
 

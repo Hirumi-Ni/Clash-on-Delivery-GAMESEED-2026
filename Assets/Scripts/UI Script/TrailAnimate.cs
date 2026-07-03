@@ -36,7 +36,7 @@ public class TrailAnimate : MonoBehaviour
         splineAnimate.Duration = duration;
 
         if (splineTween != null) splineTween.Kill();
-        splineTween = DOTween.To(() => splineAnimate.NormalizedTime, x => splineAnimate.NormalizedTime = x, 1f, duration).SetEase(Ease.Linear).SetAutoKill(false).SetUpdate(true);
+        splineTween = DOTween.To(() => splineAnimate.NormalizedTime, x => splineAnimate.NormalizedTime = x, 1f, duration).SetEase(Ease.Linear).SetAutoKill(false).SetUpdate(false);
         PlayForward();
     }
     
