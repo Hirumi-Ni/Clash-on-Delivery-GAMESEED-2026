@@ -1129,9 +1129,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Penerima
-
-'
+  m_text: Recipient
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2cdf5904c869fa4e81da895ace9d10a, type: 2}
   m_sharedMaterial: {fileID: -9178192541675832606, guid: e2cdf5904c869fa4e81da895ace9d10a, type: 2}
@@ -2465,6 +2463,7 @@ MonoBehaviour:
   addressDistance: {fileID: 2656890334004509021}
   addressGainXpAmount: {fileID: 8363095765406909478}
   addressGainCashAmount: {fileID: 5944477079676580030}
+  confirmDeliveryButton: {fileID: 640884171323864687}
   addressModalPrefab: {fileID: 5543085988281745202}
   pinAddressPrefab: {fileID: 4307350527191112194}
   completeDeliveryPrefab: {fileID: 2509668827839277229}

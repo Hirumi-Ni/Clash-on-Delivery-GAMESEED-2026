@@ -35,7 +35,7 @@ public class GameplayHUD : MonoBehaviour
 
     public void UpdateMoneyUI(int currentMoney, int amount, int targetMoney)
     {
-        moneyText.text = currentMoney.ToString("C0", new CultureInfo("id-ID"));
+        moneyText.text = $"{currentMoney.ToString("C0", new CultureInfo("id-ID"))}/{targetMoney.ToString("C0", new CultureInfo("id-ID"))}";
         moneyBarFill.fillAmount = (float)currentMoney / targetMoney;
 
         // Memunculkan floating text untuk perubahan uang

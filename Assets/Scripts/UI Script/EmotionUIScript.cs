@@ -2,11 +2,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
+using Sirenix.OdinInspector;
 
 public class EmotionUIScript : MonoBehaviour
 {
+    [ListDrawerSettings(NumberOfItemsPerPage = 6)]
     [SerializeField] Sprite[] emotionSprite = new Sprite[6]; //0 neutral, 1 confident, 2 dizzy, 3 sad, 4 angry, 5 happy
+    [ListDrawerSettings(NumberOfItemsPerPage = 6)]
     [SerializeField] string[] emotionText = new string[6]; //0 neutral, 1 confident, 2 dizzy, 3 sad, 4 angry, 5 happy
+    [ListDrawerSettings(NumberOfItemsPerPage = 6)]
+    [SerializeField] Color[] emotionColor = new Color[6];
+
     [SerializeField] TMP_Text emotionTextTemplate;
     [SerializeField] Image emotionSpriteTemplate;
     [SerializeField] GameObject emotionHudBackground;

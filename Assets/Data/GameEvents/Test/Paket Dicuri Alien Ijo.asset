@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
   m_Name: Paket Dicuri Alien Ijo
   m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
-  eventImage: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
   eventTitle: Paket Dicuri Alien Ijo
   eventDescription: Tiba-tiba ada UFO turun di tengah jalan di depan randy dan ambil
     paketnya
@@ -31,10 +31,13 @@ MonoBehaviour:
     eventNominalCashOption: 0
   eventSuccessSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventSuccessDescription: Kamu berhasil merebut paketnya dari si Alien
-  eventGainXpAmount: 142
+  eventSuccessGainXpAmount: 30
   eventGainCashAmount: 22000
   eventSuccessMood: 2
   eventFailedSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventFailedDescription: Yah paket kamu dicuri selamanya, kamu kembali ke hub buat
     ambil paket lagi
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 10000
+  eventFailTimePenaltyMinutes: 10
   eventFailedMood: 5

@@ -56,8 +56,8 @@ public class SOAddress : ScriptableObject
     public int addressGainCashAmount;
 
     [TabGroup("TabGroup", "Rewards & Lifespan")]
-    [PropertyRange(10, 20)]
-    public int addressLifespanAmount = 15;
+    [PropertyRange(40, 60)]
+    public int addressLifespanAmount = 50;
 
     [TabGroup("TabGroup", "Event Trigger", Icon = SdfIconType.LightningCharge)]
     [HideLabel, AssetSelector(Paths = "Assets/Data/GameEvents")]

@@ -46,8 +46,8 @@ public class StatsAllocationUI : MonoBehaviour
 
     private void OnDisable()
     {
-        EventHandler.OnXPChanged += UpdateExpUI;
-        EventHandler.OnLevelUp += UpdateLevelUI;
+        EventHandler.OnXPChanged -= UpdateExpUI;
+        EventHandler.OnLevelUp -= UpdateLevelUI;
     }
 
     private void Start()

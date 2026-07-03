@@ -35,7 +35,6 @@ public class EventUIScript : MonoBehaviour
 
     private SOGameEvents eventData;
 
-    [ContextMenu("Test Setup Event")]
     public void SetupEvent(SOGameEvents gameEvent, GameEventController eventController)
     {
         eventData = gameEvent;
@@ -182,6 +181,8 @@ public class EventUIScript : MonoBehaviour
     public void ContinueEvent()//ditempel di button continue
     {
         Time.timeScale = 1f;
+        EventHandler.WhenTimerResumedEvent();
+        AudioManager.instance.PlayAudio(SoundType.Motor_Moving);
         Destroy(gameObject, .1f);
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
   m_Name: Ketemu Bahlil
   m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
-  eventImage: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
+  eventImage: {fileID: 4438338737665072343, guid: cd7eddff963432c479619d79341c546b, type: 3}
   eventTitle: Ketemu Bahlil
   eventDescription: Mas-mas boleh dong minta mbg sama nyanyiin lagunya plisssssssss
   eventOptions:
@@ -27,9 +27,12 @@ MonoBehaviour:
   eventSuccessSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventSuccessDescription: Selain dapet mbg kamu dapet duit jajan juga dari bahlil
     yeyyy
-  eventGainXpAmount: 48
+  eventSuccessGainXpAmount: 60
   eventGainCashAmount: 10000
   eventSuccessMood: 4
   eventFailedSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventFailedDescription: Yah kamu gagal minta mbg ke mas bahlilnya
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 30250
+  eventFailTimePenaltyMinutes: 10
   eventFailedMood: 2

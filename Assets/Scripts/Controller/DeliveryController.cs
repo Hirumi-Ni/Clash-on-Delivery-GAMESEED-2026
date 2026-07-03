@@ -20,30 +20,39 @@ public class DeliveryController : MonoBehaviour
     private bool isReturningToHub = false;
     private AddressUIScript targetAddressScript; // Referensi ke AddressUIScript yang memicu perjalanan
 
+    //buat event
+    private bool isPaused = false;
+    private float eventMidPoint = .5f;
+    private Vector3 eventSpawnPosition;
+
     private void OnEnable()
     {
         EventHandler.OnStartToDeliverPackage += StartTravelToLocation;
         EventHandler.OnStartReturnToHub += StartReturnToHub;
+        EventHandler.OnTimerPausedEvent += PauseTimer;
+        EventHandler.OnTimerResumedEvent += ResumeTimer;
     }
 
     private void OnDisable()
     {
         EventHandler.OnStartToDeliverPackage -= StartTravelToLocation;
         EventHandler.OnStartReturnToHub -= StartReturnToHub;
+        EventHandler.OnTimerPausedEvent -= PauseTimer;
+        EventHandler.OnTimerResumedEvent -= ResumeTimer;
     }
 
     private void Update()
     {
-        if (isTraveling)
-        {
-            currentTravelTimer -= timeMultiplier * Time.deltaTime;
+        if (!isTraveling || isPaused) return;
 
-            if (currentTravelTimer <= 0f)
-            {
-                currentTravelTimer = 0f;
-                isTraveling = false;
-                HandleArrival();
-            }
+     
+        currentTravelTimer -= timeMultiplier * Time.deltaTime;
+
+        if (currentTravelTimer <= 0f)
+        {
+            currentTravelTimer = 0f;
+            isTraveling = false;
+            HandleArrival();
         }
     }
 
@@ -56,7 +65,7 @@ public class DeliveryController : MonoBehaviour
         isTraveling = true;
 
         AudioManager.instance.PlayAudio(SoundType.Motor_Moving);
-        GameEventManager.instance.RandomEventTrigger(randomEventPercentage, travelTime);
+        GameEventManager.instance.RandomEventTrigger(randomEventPercentage, travelTime, eventMidPoint, eventSpawnPosition);
 
         string arah = returning ? "Pulang ke Hub" : "Menuju Lokasi";
         Debug.Log($"[DeliveryController] Kurir berangkat ({arah}). Estimasi waktu: {travelTime} detik.");
@@ -81,7 +90,9 @@ public class DeliveryController : MonoBehaviour
         {
             Debug.Log("[DeliveryController] Spawn Trail");
             GameObject paketTrail = Instantiate(targetAddress.addressTrailPrefab, Vector3.zero, Quaternion.identity);
-            paketTrail.GetComponent<TrailAnimate>()?.SetupTrail(travelDistance);
+            TrailAnimate paketTrailScript = paketTrail.GetComponent<TrailAnimate>();
+            paketTrailScript.SetupTrail(travelDistance);
+            eventSpawnPosition = paketTrailScript.GetPointRoad(eventMidPoint);
         }
     }
 
@@ -109,5 +120,17 @@ public class DeliveryController : MonoBehaviour
         Debug.Log("[DeliveryController] Drop-off selesai! Bersiap pulang...");
 
         targetAddressScript.ChangeUIOnDropOfFinished(); // Update UI untuk paket agar bisa diambil player
+    }
+
+    public void PauseTimer()
+    {
+        isPaused = true;
+        Debug.Log("[DeliveryController] Travel paused.");
+    }
+
+    public void ResumeTimer()
+    {
+        isPaused = false;
+        Debug.Log("[DeliveryController] Travel resumed.");
     }
 }

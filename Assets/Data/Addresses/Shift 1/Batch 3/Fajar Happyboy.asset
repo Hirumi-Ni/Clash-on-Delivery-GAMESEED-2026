@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e46b03d44f18ab428cc0fa17e320a6d, type: 3}
+  m_Name: Fajar Happyboy
+  m_EditorClassIdentifier: Assembly-CSharp::SOAddress
+  addressGenderSprite: {fileID: 21300000, guid: 07fe1d522fe11b44597d5a805bd16859, type: 3}
+  addressPerson: Fajar Happyboy
+  addressPackageTitle: Nirwana Band Custom Poster
+  addressDetail: Jl. Bersamanya no. 22
+  addressDistance: 4,8 KM
+  addressLocation: 11
+  addressLocationTransform: {x: -380, y: 324, z: 0}
+  addressDeliveryTimer: 70
+  addressTrailPrefab: {fileID: 6301157412903881751, guid: 0f65f3e7b6e81e042b4f90a3a034370c, type: 3}
+  addressGainXpAmount: 15
+  addressGainCashAmount: 18500
+  addressLifespanAmount: 60
+  addressFixedEvent: {fileID: 0}

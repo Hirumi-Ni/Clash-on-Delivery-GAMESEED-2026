@@ -126,6 +126,8 @@ public class PackageManager : MonoBehaviour
         {
             currentState = CourierState.OTW;
             Debug.Log("[PaketManager] Kurir berangkat! State -> " + currentState);
+
+            EventHandler.WhenCourierStateChanged(CourierState.OTW);
         }
     }
 
@@ -136,6 +138,8 @@ public class PackageManager : MonoBehaviour
         {
             currentState = CourierState.OnLocation;
             Debug.Log("[PaketManager] Kurir tiba di tujuan! State -> " + currentState);
+
+            EventHandler.WhenCourierStateChanged(CourierState.OnLocation);
         }
     }
 
@@ -146,6 +150,8 @@ public class PackageManager : MonoBehaviour
         currentState = CourierState.OTW;
         currentActivePackages--;
         Debug.Log("[PaketManager] Paket terkirim. Kurir jalan pulang.");
+
+        EventHandler.WhenCourierStateChanged(CourierState.OTW);
     }
 
     // Dipanggil oleh DeliveryController saat timer perjalanan pulang habis
@@ -154,6 +160,8 @@ public class PackageManager : MonoBehaviour
         currentState = CourierState.OnHub;
         Debug.Log("[PaketManager] Kurir kembali ke Hub! State -> " + currentState);
         CheckAndSpawnPackages();
+
+        EventHandler.WhenCourierStateChanged(CourierState.OnHub);
     }
 
     // Dipanggil oleh PaketController kalau Timer Lifespan-nya habis

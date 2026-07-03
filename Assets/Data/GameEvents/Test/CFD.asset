@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
   m_Name: CFD
   m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
-  eventImage: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
   eventTitle: Car Free Day
   eventDescription: Pas mau nganter paket tiba tiba ada cfd jadinya gitu deh
   eventOptions:
@@ -30,9 +30,12 @@ MonoBehaviour:
     eventNominalCashOption: 0
   eventSuccessSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventSuccessDescription: gacor habis cfd
-  eventGainXpAmount: 5
-  eventGainCashAmount: 0
+  eventSuccessGainXpAmount: 30
+  eventGainCashAmount: 20000
   eventSuccessMood: 2
   eventFailedSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
   eventFailedDescription: kecapean
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 10000
+  eventFailTimePenaltyMinutes: 30
   eventFailedMood: 5

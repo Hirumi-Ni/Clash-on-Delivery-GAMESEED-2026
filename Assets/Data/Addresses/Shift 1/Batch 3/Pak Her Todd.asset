@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e46b03d44f18ab428cc0fa17e320a6d, type: 3}
+  m_Name: Pak Her Todd
+  m_EditorClassIdentifier: Assembly-CSharp::SOAddress
+  addressGenderSprite: {fileID: 21300000, guid: 07fe1d522fe11b44597d5a805bd16859, type: 3}
+  addressPerson: Mr. Her Todd
+  addressPackageTitle: Custom 1st Place Trophy
+  addressDetail: Jl. Kecil no. 1
+  addressDistance: 4,1 KM
+  addressLocation: 8
+  addressLocationTransform: {x: 180, y: 174, z: 0}
+  addressDeliveryTimer: 70
+  addressTrailPrefab: {fileID: 319885932825977047, guid: b3b08a1c9898f194abe6ab5109de84de, type: 3}
+  addressGainXpAmount: 15
+  addressGainCashAmount: 41000
+  addressLifespanAmount: 60
+  addressFixedEvent: {fileID: 0}

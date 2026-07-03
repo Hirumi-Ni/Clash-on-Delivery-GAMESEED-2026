@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e46b03d44f18ab428cc0fa17e320a6d, type: 3}
+  m_Name: Naki
+  m_EditorClassIdentifier: Assembly-CSharp::SOAddress
+  addressGenderSprite: {fileID: 21300000, guid: 07fe1d522fe11b44597d5a805bd16859, type: 3}
+  addressPerson: Naki
+  addressPackageTitle: Spare Right Fin
+  addressDetail: Sungai Kanan no. 1
+  addressDistance: 5 KM
+  addressLocation: 14
+  addressLocationTransform: {x: 700, y: -180, z: 0}
+  addressDeliveryTimer: 90
+  addressTrailPrefab: {fileID: 3766187827175766672, guid: 2e0d972cf2297bc44944a3ad53d334ac, type: 3}
+  addressGainXpAmount: 15
+  addressGainCashAmount: 35000
+  addressLifespanAmount: 60
+  addressFixedEvent: {fileID: 0}

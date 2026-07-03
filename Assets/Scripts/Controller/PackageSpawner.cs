@@ -39,6 +39,7 @@ public class PackageSpawner : MonoBehaviour
 
         Transform pinPoint = paketBaru.transform.GetChild(0);
         Transform completeButton = paketBaru.transform.GetChild(1);
+
         if (pinPoint != null && completeButton != null)
         {
             pinPoint.localPosition = dataPaket.addressLocationTransform + new Vector3(0, 50f, 0); // Set posisi child sesuai data dari SOAddress

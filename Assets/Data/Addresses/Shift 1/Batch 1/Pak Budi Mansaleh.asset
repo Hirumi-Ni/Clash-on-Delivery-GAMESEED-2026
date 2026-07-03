@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Pak Budi Mansaleh
   m_EditorClassIdentifier: Assembly-CSharp::SOAddress
   addressGenderSprite: {fileID: 21300000, guid: 07fe1d522fe11b44597d5a805bd16859, type: 3}
-  addressPerson: Pak Budi Mansaleh
-  addressPackageTitle: Makanan Kucing
+  addressPerson: Mr. Budi Mansaleh
+  addressPackageTitle: Premium Cat Food
   addressDetail: Jl. Sukarno Hatta no. 67
   addressDistance: 4 KM
   addressLocation: 5
@@ -23,5 +23,5 @@ MonoBehaviour:
   addressTrailPrefab: {fileID: 5625205879604115402, guid: d44fd6513a7f9fa49b27f3362fca9ecd, type: 3}
   addressGainXpAmount: 25
   addressGainCashAmount: 75000
-  addressLifespanAmount: 20
+  addressLifespanAmount: 60
   addressFixedEvent: {fileID: 0}

@@ -27,6 +27,12 @@ public static class EventHandler
 
     public static event Action<PlayerEmotions> OnEmotionChanged;
 
+    public static event Action<CourierState> OnCourierStateChanged;
+
+    public static event Action OnTimerPausedEvent; //buat pas indikator eventnya muncul timernya ngepause biar gak ngebug, sm trailnya
+    
+    public static event Action OnTimerResumedEvent;
+
     /// --- METHOD PEMICU EVENT (Broadcaster) ---
     // -- DELIVERY --
     public static void WhenStartToDeliverPackage(int durasiPerjalanan, AddressUIScript targetAddress) => OnStartToDeliverPackage?.Invoke(durasiPerjalanan, targetAddress);
@@ -34,12 +40,15 @@ public static class EventHandler
     public static void WhenRequestSpawn(SOAddress address) => OnRequestSpawn?.Invoke(address);
     public static void WhenArrivedAtLocation(AddressUIScript targetAddessss) => OnArrivedAtLocation?.Invoke(targetAddessss);
     public static void WhenArrivedAtHub() => OnArrivedAtHub?.Invoke();
+    public static void WhenCourierStateChanged(CourierState state) => OnCourierStateChanged?.Invoke(state);
 
-    // -- PAKET + SHIFT --
+    // -- PAKET + SHIFT + EVENT --
     public static void WhenShiftStarted(int totalPackages) => OnShiftStarted?.Invoke(totalPackages);
     public static void WhenPaketHangus(SOAddress address) => OnPaketHangus?.Invoke(address);
     public static void WhenPaketSuccess(SOAddress address) => OnPaketSuccess?.Invoke(address);
     public static void WhenShiftEnded() => OnShiftEnded?.Invoke();
+    public static void WhenTimerPausedEvent() => OnTimerPausedEvent?.Invoke();
+    public static void WhenTimerResumedEvent() => OnTimerResumedEvent?.Invoke();
 
     // -- ECONOMY + XP + DLL --
     public static void WhenMoneyChanged(int currentMoney, int amount, int shiftTarget) => OnMoneyChanged?.Invoke(currentMoney, amount, shiftTarget);

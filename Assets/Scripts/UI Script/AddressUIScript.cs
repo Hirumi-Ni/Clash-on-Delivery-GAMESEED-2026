@@ -15,6 +15,7 @@ public class AddressUIScript : MonoBehaviour
     [SerializeField] TMP_Text addressDistance;
     [SerializeField] TMP_Text addressGainXpAmount;
     [SerializeField] TMP_Text addressGainCashAmount;
+    [SerializeField] Button confirmDeliveryButton;
 
     [Header("Address UI Template Prefab")]
     [SerializeField] GameObject addressModalPrefab;
@@ -38,11 +39,13 @@ public class AddressUIScript : MonoBehaviour
     private void OnEnable()
     {
         EventHandler.OnArrivedAtLocation += ChangeUIOnDropOff;
+        EventHandler.OnCourierStateChanged += ChangeConfirmInteractivity;
     }
 
     private void OnDisable()
     {
         EventHandler.OnArrivedAtLocation -= ChangeUIOnDropOff;
+        EventHandler.OnCourierStateChanged -= ChangeConfirmInteractivity;
     }
 
     public void SetupAddress(SOAddress addressData)
@@ -58,6 +61,11 @@ public class AddressUIScript : MonoBehaviour
         addressTimerDuration = addressData.addressDeliveryTimer;
         addressTrailPrefab = addressData.addressTrailPrefab;
         UpdateVisualPinpoint(addressData.addressLifespanAmount);
+
+        if (PackageManager.Instance != null)
+        {
+            ChangeConfirmInteractivity(PackageManager.Instance.currentState);
+        }
     }
 
     public void CloseUI()
@@ -97,7 +105,7 @@ public class AddressUIScript : MonoBehaviour
         {
             addressPinpointIcon.sprite = packageOnTheSpotIcon;
             uiTimerBar.color = Color.blue;
-            uiTimerBar.DOFillAmount(0, 2f); //jangan lupa diganti juga angkanya klo yang di deliverycontroller ikut diganti
+            uiTimerBar.DOFillAmount(0, 5f); //jangan lupa diganti juga angkanya klo yang di deliverycontroller ikut diganti
         }
     }
 
@@ -134,13 +142,15 @@ public class AddressUIScript : MonoBehaviour
         {
             uiTimerBar.DOFillAmount(0, massaAktifPaket);
             uiTimerBar.DOColor(Color.red, massaAktifPaket);
-
-            //if (uiTimerBar.fillAmount < 0.2f)
-            //{
-            //}
         }
     }
     
+    private void ChangeConfirmInteractivity(CourierState state)
+    {
+        if (state != CourierState.OnHub) confirmDeliveryButton.interactable = false;
+        else confirmDeliveryButton.interactable = true;
+    }
+
     private void ShowFloatingThx(Transform targetPos)
     {
         // Cegah error kalau prefab belum dimasukkan atau target tidak ada
@@ -166,6 +176,6 @@ public class AddressUIScript : MonoBehaviour
     private void MoveFloatingThx(GameObject thxPopup)
     {
         thxPopup.GetComponent<RectTransform>()?.DOBlendableMoveBy(new Vector3(0, 50, 0), 1.5f).SetLink(gameObject);
-        thxPopup.GetComponent<Image>()?.DOFade(0, 1.5f).SetLink(gameObject);
+        thxPopup.GetComponent<CanvasGroup>()?.DOFade(0, 1.5f).SetLink(gameObject);
     }
 }

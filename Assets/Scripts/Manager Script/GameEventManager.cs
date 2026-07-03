@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
+using System.Net;
+using UnityEngine;
 
 public class GameEventManager : MonoBehaviour
 {
@@ -10,15 +11,18 @@ public class GameEventManager : MonoBehaviour
     public GameObject eventTemplatePrefab;
     public GameObject eventTemplateCanvasParent;
 
+    private Vector3 eventIndicatorPos;
+
     void Awake()
     {
         if (instance == null) instance = this;
     }
     
-    public void RandomEventTrigger(int percentage, float travelTime)
+    public void RandomEventTrigger(int percentage, float travelTime, float _, Vector3 eventSpawnPosition)
     {
         if (eventData.Count <= 0) return;
-        float eventEncounterTime = travelTime /= 2;
+        eventIndicatorPos = eventSpawnPosition;
+        float eventEncounterTime = travelTime * .5f;
         StartCoroutine(DelayEventPopup(percentage, eventEncounterTime));
     }
 
@@ -38,22 +42,58 @@ public class GameEventManager : MonoBehaviour
         int index = Random.Range(0, eventData.Count);
         SOGameEvents selectedEvent = eventData[index];
         eventData.RemoveAt(index);
-        SpawnEvent(selectedEvent);
+        SpawnEvent(selectedEvent, false, eventIndicatorPos);
     }
 
-    public void SpawnEvent(SOGameEvents eventData)
+    public void SpawnEvent(SOGameEvents eventData, bool isFixedEvent, Vector3 worldPosition)
     {
-        GameObject eventInstantiated = Instantiate(eventTemplatePrefab, Vector3.zero, Quaternion.identity);
+        GameObject eventInstantiated = Instantiate(eventTemplatePrefab, eventTemplateCanvasParent.transform, false);
+
+        //Vector3 spawnPosition = isFixedEvent ? addressLocation : .5f;
+
+        //RectTransform eventIndicator = eventInstantiated.transform.GetChild(0).GetComponent<RectTransform>();
+        //RectTransform eventModal = eventInstantiated.transform.GetChild(1).GetComponent<RectTransform>();
+
+        Transform eventIndicator = eventInstantiated.transform.GetChild(0);
+        Transform eventModal = eventInstantiated.transform.GetChild(1);
+
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(worldPosition);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(eventTemplateCanvasParent.GetComponent<RectTransform>(), screenPos, null, out Vector2 canvasPoint);
+        
+        Debug.Log($"Event Indicator World Pos {worldPosition}");
+        Debug.Log($"Event Indicator Canvas Pos {screenPos}");
+
+        //if (isFixedEvent) eventIndicator.localPosition = worldPosition;
+        //else eventIndicator.localPosition = eventIndicatorPos;
+
+        if (eventIndicator != null && eventModal != null)
+        {
+            if (!isFixedEvent) eventIndicator.localPosition = canvasPoint; // Set posisi child sesuai data dari SOAddress
+            else eventIndicator.localPosition = worldPosition + new Vector3(0, 50f, 0);
+
+            eventModal.localPosition = Vector3.zero; // Set posisi child sesuai data dari SOAddress
+        }
+        else
+        {
+            Debug.LogError("[PaketSpawner] Prefab tidak memiliki child untuk pin point!");
+        }
+
+        //eventIndicator.anchoredPosition = canvasPoint;
+        //eventModal.anchoredPosition = Vector2.zero;
+
         EventUIScript eventUI = eventInstantiated.GetComponent<EventUIScript>();
         GameEventController eventController = eventInstantiated.GetComponent<GameEventController>();
 
-        if (eventUI == null) { Debug.Log("Event UI Script not found"); return; }
-        if (eventController == null) { Debug.Log("Event Controller Script not found"); return; }
+        if (eventUI == null || eventController == null) 
+        { 
+            Debug.Log("[GameEventManager] Event UI Script and Controller not found");
+            Destroy(eventInstantiated);
+            return; 
+        }
 
         AudioManager.instance.PlayAudio(SoundType.Random_Event);
+        EventHandler.WhenTimerPausedEvent();
 
-        Time.timeScale = 0f; //ngepause pas modal eventnya muncul
-        eventInstantiated.transform.SetParent(eventTemplateCanvasParent.transform, false);
         eventUI.SetupEvent(eventData, eventController);
     }
 }

@@ -1,8 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.UI;
-using DG.Tweening;
-using Sirenix.OdinInspector.Editor;
 
 public class PackageController : MonoBehaviour
 {
@@ -64,7 +60,7 @@ public class PackageController : MonoBehaviour
         if (addressUI == gameObject.GetComponent<AddressUIScript>())
         {
             if (dataAlamat.addressFixedEvent == null) return;
-            GameEventManager.instance.SpawnEvent(dataAlamat.addressFixedEvent);
+            GameEventManager.instance.SpawnEvent(dataAlamat.addressFixedEvent, true, dataAlamat.addressLocationTransform); //fix event true
         }
     }
 }

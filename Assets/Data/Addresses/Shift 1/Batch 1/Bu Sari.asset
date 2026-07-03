@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Bu Sari
   m_EditorClassIdentifier: Assembly-CSharp::SOAddress
   addressGenderSprite: {fileID: 21300000, guid: 6a386c69cf271b74a8739c097477e39d, type: 3}
-  addressPerson: Bu Sari
-  addressPackageTitle: Baju
+  addressPerson: Mrs. Sari
+  addressPackageTitle: Shirt
   addressDetail: Jl. Melati no. 5
   addressDistance: 1,2 KM
   addressLocation: 0
@@ -23,5 +23,5 @@ MonoBehaviour:
   addressTrailPrefab: {fileID: 7141157921166597878, guid: e4629d6cb5980d34b818724322093728, type: 3}
   addressGainXpAmount: 15
   addressGainCashAmount: 20000
-  addressLifespanAmount: 20
+  addressLifespanAmount: 60
   addressFixedEvent: {fileID: 0}
