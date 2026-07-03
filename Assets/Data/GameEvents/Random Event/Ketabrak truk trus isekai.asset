@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
+  m_Name: Ketabrak truk trus isekai
+  m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
+  eventImage: {fileID: 4438338737665072343, guid: cd7eddff963432c479619d79341c546b, type: 3}
+  eventTitle: Isekai'd by Truck-kun
+  eventDescription: A rogue Truck-kun drifting at the intersection straight-up obliterated
+    Randy. He woke up in a Windows XP grassy field with a medieval castle and a pet
+    dragon welcoming him as the chosen one. Peak anime protagonist moment.
+  eventOptions:
+  - eventTextOption: Accept your fate and become the main character with insane plot
+      armor (Luck)
+    optionType: 0
+    eventStatsNeeded: 4
+    eventNominalCashOption: 0
+  - eventTextOption: Reject destiny and demand to go back to the wagie cagie delivery
+      grind (Auto-fail)
+    optionType: 3
+    eventStatsNeeded: 0
+    eventNominalCashOption: 0
+  eventSuccessSprite: {fileID: 6687945718050287651, guid: 8318d18f561fc634d85287c8dc3a8a80, type: 3}
+  eventSuccessDescription: Randy fully embraced the Isekai trope, tamed the dragon
+    using sheer rizz, and instantly became the CEO of the fantasy realm. The dragon
+    even helped him deliver packages across dimensions.
+  eventSuccessGainXpAmount: 30
+  eventGainCashAmount: 20000
+  eventSuccessMood: 4
+  eventFailedSprite: {fileID: -117739505084656687, guid: 02ba71fcf49d3a74e9facc3b7d1f6a28, type: 3}
+  eventFailedDescription: The universe aggressively denied his request. Randy woke
+    up face-down on the asphalt with a massive headache, realizing the "fantasy dragon"
+    was just a stray dog licking his face.
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 0
+  eventFailTimePenaltyMinutes: 0
+  eventFailedMood: 5

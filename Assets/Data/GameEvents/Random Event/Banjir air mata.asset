@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
+  m_Name: Banjir air mata
+  m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
+  eventTitle: The Ocean of Depression
+  eventDescription: 'The street is completely flooded, but plot twist: it''s not
+    rainwater. It''s the literal tears of local NPCs who didn''t get their free government
+    social aid (Sembako). The sorrow is immeasurable, and the road is now a salty
+    river.'
+  eventOptions:
+  - eventTextOption: Push the bike through the salty ocean of depression (Survival)
+    optionType: 0
+    eventStatsNeeded: 1
+    eventNominalCashOption: 0
+  - eventTextOption: Capitalize on their misery and sell tissues
+    optionType: 1
+    eventStatsNeeded: 0
+    eventNominalCashOption: 5000
+  - eventTextOption: Give them your own Sembako to cure their depression (Intelligent)
+    optionType: 0
+    eventStatsNeeded: 3
+    eventNominalCashOption: 0
+  eventSuccessSprite: {fileID: 6687945718050287651, guid: 8318d18f561fc634d85287c8dc3a8a80, type: 3}
+  eventSuccessDescription: Randy pulled off an absolute masterclass in business by
+    selling tissues to crying NPCs. He secured the bag in the middle of a disaster.
+    Stonks went through the roof!
+  eventSuccessGainXpAmount: 25
+  eventGainCashAmount: 10000
+  eventSuccessMood: 4
+  eventFailedSprite: {fileID: -117739505084656687, guid: 02ba71fcf49d3a74e9facc3b7d1f6a28, type: 3}
+  eventFailedDescription: Randy slipped on the massive puddle of sadness, ruining
+    his shoes and accidentally absorbing the negative aura of the crying NPCs. He
+    is now questioning his life choices.
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 0
+  eventFailTimePenaltyMinutes: 0
+  eventFailedMood: 0
