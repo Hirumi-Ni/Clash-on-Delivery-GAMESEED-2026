@@ -169,13 +169,13 @@ public class EventUIScript : MonoBehaviour
     public void OpenUI(GameObject eventModalUI)
     {
         if (eventModalUI == null) return;
-        eventModalUI.SetActive(true);
+        SlideUpTween(eventModalUI);
     }
 
     public void CloseUI(GameObject eventModalUI)
     {
         if (eventModalUI == null) return;
-        eventModalUI.SetActive(false);
+        SlideDownTween(eventModalUI);
     }
 
     public void ContinueEvent()//ditempel di button continue
@@ -184,5 +184,45 @@ public class EventUIScript : MonoBehaviour
         EventHandler.WhenTimerResumedEvent();
         AudioManager.instance.PlayAudio(SoundType.Motor_Moving);
         Destroy(gameObject, .1f);
+    }
+
+    //pokok dibawah ini animasi/tween semua
+    public void OpenModal()
+    {
+        SlideUpTween(eventNormalPrefab);
+        Debug.Log("BUKAAA MODALLNYA");
+    }
+    
+    private void SlideUpTween(GameObject target)
+    {
+        if (target == null) return;
+
+        target.SetActive(true);
+
+        RectTransform rect = target.GetComponent<RectTransform>();
+
+        rect.DOKill();
+
+        Vector2 targetPos = rect.anchoredPosition;
+
+        rect.anchoredPosition = targetPos + Vector2.down * Screen.height;
+        rect.DOAnchorPos(targetPos, 0.4f).SetEase(Ease.OutBack).SetLink(gameObject);
+    }
+
+    private void SlideDownTween(GameObject target, System.Action onComplete = null)
+    {
+        if (target == null) return;
+
+        RectTransform rect = target.GetComponent<RectTransform>();
+
+        rect.DOKill();
+
+        Vector2 targetPos = rect.anchoredPosition;
+
+        rect.DOAnchorPos(targetPos + Vector2.down * Screen.height, 0.35f).SetEase(Ease.InCubic).SetLink(gameObject).OnComplete(() =>
+        {
+            target.SetActive(false);
+            onComplete?.Invoke();
+        });
     }
 }

@@ -34,7 +34,8 @@ public class MainMenuManager : MonoBehaviour
     public void OpenCredit()
     {
         CloseAllPanels();
-        creditPanel.SetActive(true);
+        GameManager.instance.ChangeScene("CreditScene");
+        //creditPanel.SetActive(true);
     }
 
     public void CloseCredit()

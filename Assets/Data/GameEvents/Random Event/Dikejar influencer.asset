@@ -18,15 +18,15 @@ MonoBehaviour:
     pulling the "English or Spanish?" card, ready to hold him hostage for a 10-second
     viral brainrot reel.
   eventOptions:
-  - eventTextOption: Hit a tactical sprint and escape the content demons (Survival)
+  - eventTextOption: 'Hit a tactical sprint and escape the content demons [Survival]'
     optionType: 0
     eventStatsNeeded: 1
     eventNominalCashOption: 0
-  - eventTextOption: Agree to the video but demand that fat bag of cash (Charisma)
+  - eventTextOption: 'Agree to the video but demand that fat bag of cash [Charisma]'
     optionType: 0
     eventStatsNeeded: 2
     eventNominalCashOption: 0
-  - eventTextOption: Play dead to confuse the kid (Auto-success)
+  - eventTextOption: 'Play dead to confuse the kid '
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0

@@ -18,16 +18,16 @@ MonoBehaviour:
     but the Chief Executive completely ignored Randy and just wanted to flex on the
     Gram with Randy's absolute unit of a motorcycle. The bike has unspoken rizz.
   eventOptions:
-  - eventTextOption: Take a legendary selfie with Mr. President (Charisma)
+  - eventTextOption: 'Take a legendary selfie with Mr. President [Charisma]'
     optionType: 0
     eventStatsNeeded: 2
     eventNominalCashOption: 0
-  - eventTextOption: Reject the President because the package grind never stops (Auto-success)
+  - eventTextOption: 'Reject the President because the package grind never stops '
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Ask the President to hop on the back seat and help deliver packages
-      (Luck)
+  - eventTextOption: 'Ask the President to hop on the back seat and help deliver
+      packages [Luck]'
     optionType: 0
     eventStatsNeeded: 4
     eventNominalCashOption: 0

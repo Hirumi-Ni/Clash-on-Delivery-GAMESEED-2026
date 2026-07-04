@@ -18,15 +18,15 @@ MonoBehaviour:
     cyclists and an absolute unit of local moms doing Zumba to a hyperpop dangdut
     remix. The road is fully claimed by the mom mafia.
   eventOptions:
-  - eventTextOption: Activate 200 IQ Google Maps strat to find a detour (Intelligent)
+  - eventTextOption: 'Activate 200 IQ Google Maps strat to find a detour [Intelligent]'
     optionType: 0
     eventStatsNeeded: 3
     eventNominalCashOption: 0
-  - eventTextOption: Join the Zumba cult and hit the emotes with the moms (Charisma)
+  - eventTextOption: 'Join the Zumba cult and hit the emotes with the moms [Charisma]'
     optionType: 0
     eventStatsNeeded: 2
     eventNominalCashOption: 0
-  - eventTextOption: Go full goblin mode and ram through the crowd (Auto-fail)
+  - eventTextOption: Go full goblin mode and ram through the crowd
     optionType: 3
     eventStatsNeeded: 0
     eventNominalCashOption: 0

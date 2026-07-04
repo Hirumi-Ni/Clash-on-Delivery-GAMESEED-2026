@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Net;
@@ -72,6 +73,7 @@ public class GameEventManager : MonoBehaviour
             else eventIndicator.localPosition = worldPosition + new Vector3(0, 50f, 0);
 
             eventModal.localPosition = Vector3.zero; // Set posisi child sesuai data dari SOAddress
+            PopUpTween(eventIndicator.gameObject);
         }
         else
         {
@@ -95,5 +97,20 @@ public class GameEventManager : MonoBehaviour
         EventHandler.WhenTimerPausedEvent();
 
         eventUI.SetupEvent(eventData, eventController);
+    }
+
+    private void PopUpTween(GameObject target)
+    {
+        RectTransform rect = target.GetComponent<RectTransform>();
+        target.SetActive(true);
+
+        rect.DOKill();
+        rect.localScale = Vector3.zero;
+
+        Sequence seq = DOTween.Sequence();
+
+        seq.Append(rect.DOScale(1.3f, 0.25f).SetEase(Ease.OutBack));
+        seq.Append(rect.DOScale(1f, 0.15f).SetEase(Ease.OutQuad));
+        seq.SetLink(gameObject);
     }
 }

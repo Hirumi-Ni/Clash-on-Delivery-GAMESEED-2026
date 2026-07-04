@@ -16,17 +16,17 @@ MonoBehaviour:
   eventTitle: Unskippable Ad
   eventDescription: "massive holographic unskippable 30-second ad for a questionable
     mobile game literally blocked the entire street. Reality is currently brought
-    to you by Raid Shadow Legends.\t"
+    to you by Raiding Shadow Unlegends.\t"
   eventOptions:
-  - eventTextOption: Stare into the void and watch the whole brainrot ad (Auto-success)
+  - eventTextOption: 'Stare into the void and watch the whole brainrot ad '
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Pray to the Algorithm Gods for a skip button (Luck)
+  - eventTextOption: 'Pray to the Algorithm Gods for a skip button [Luck]'
     optionType: 0
     eventStatsNeeded: 4
     eventNominalCashOption: 0
-  - eventTextOption: Throw money at the sky to buy Premium Subscription IRL (Auto-success)
+  - eventTextOption: 'Throw money at the sky to buy Premium Subscription IRL '
     optionType: 1
     eventStatsNeeded: 0
     eventNominalCashOption: 5000

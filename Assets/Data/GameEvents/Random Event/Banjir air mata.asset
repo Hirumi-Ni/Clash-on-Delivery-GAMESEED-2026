@@ -19,7 +19,7 @@ MonoBehaviour:
     social aid (Sembako). The sorrow is immeasurable, and the road is now a salty
     river.'
   eventOptions:
-  - eventTextOption: Push the bike through the salty ocean of depression (Survival)
+  - eventTextOption: 'Push the bike through the salty ocean of depression [Survival]'
     optionType: 0
     eventStatsNeeded: 1
     eventNominalCashOption: 0
@@ -27,7 +27,7 @@ MonoBehaviour:
     optionType: 1
     eventStatsNeeded: 0
     eventNominalCashOption: 5000
-  - eventTextOption: Give them your own Sembako to cure their depression (Intelligent)
+  - eventTextOption: 'Give them your own Sembako to cure their depression [Intelligent]'
     optionType: 0
     eventStatsNeeded: 3
     eventNominalCashOption: 0

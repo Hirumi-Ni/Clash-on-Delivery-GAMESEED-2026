@@ -18,11 +18,11 @@ MonoBehaviour:
     and some little green men hit a devious lick on Randy's package. Intergalactic
     porch piracy at its finest.
   eventOptions:
-  - eventTextOption: Chase the UFO to assert dominance (Strength)
+  - eventTextOption: 'Chase the UFO to assert dominance [Strength]'
     optionType: 0
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Stand there, accept defeat, and cry (Auto-fail)
+  - eventTextOption: Stand there, accept defeat, and cry
     optionType: 3
     eventStatsNeeded: 0
     eventNominalCashOption: 0

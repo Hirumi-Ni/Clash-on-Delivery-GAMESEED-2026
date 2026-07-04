@@ -19,16 +19,15 @@ MonoBehaviour:
     food glitch just dropped.
   eventOptions:
   - eventTextOption: Reject the free loot like a sigma because the grind never stops
-      (Auto-fail)
     optionType: 3
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Consume the box immediately for an instant buff (Auto-success)
+  - eventTextOption: Consume the box immediately for an instant buff
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Loot the box and give it to the customer for extra rizz points
-      (Charisma)
+  - eventTextOption: 'Loot the box and give it to the customer for extra rizz points
+      [Charisma]'
     optionType: 0
     eventStatsNeeded: 2
     eventNominalCashOption: 0

@@ -110,7 +110,7 @@ public class PackageManager : MonoBehaviour
 
     private IEnumerator PackageSpawnWaitRandomize(SOAddress nextPackage)
     {
-        float randomNum = UnityEngine.Random.Range(0f, 3f); 
+        float randomNum = UnityEngine.Random.Range(0f, 1.5f); 
         yield return new WaitForSeconds(randomNum);
         EventHandler.WhenRequestSpawn(nextPackage);
     }

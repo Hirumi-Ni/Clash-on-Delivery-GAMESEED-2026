@@ -19,11 +19,10 @@ MonoBehaviour:
     was delayed since yesterday. Even the undead have zero patience nowadays.
   eventOptions:
   - eventTextOption: Hand over the package immediately and pray for a 5-star rating
-      (Auto-success)
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Hit the nitro and vroom vroom out of existence (Survival)
+  - eventTextOption: 'Hit the nitro and vroom vroom out of existence [Survival]'
     optionType: 0
     eventStatsNeeded: 1
     eventNominalCashOption: 0

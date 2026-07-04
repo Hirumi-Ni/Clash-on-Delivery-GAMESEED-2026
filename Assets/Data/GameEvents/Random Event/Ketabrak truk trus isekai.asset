@@ -18,13 +18,13 @@ MonoBehaviour:
     Randy. He woke up in a Windows XP grassy field with a medieval castle and a pet
     dragon welcoming him as the chosen one. Peak anime protagonist moment.
   eventOptions:
-  - eventTextOption: Accept your fate and become the main character with insane plot
-      armor (Luck)
+  - eventTextOption: 'Accept your fate and become the main character with insane
+      plot armor [Luck]'
     optionType: 0
     eventStatsNeeded: 4
     eventNominalCashOption: 0
   - eventTextOption: Reject destiny and demand to go back to the wagie cagie delivery
-      grind (Auto-fail)
+      grind
     optionType: 3
     eventStatsNeeded: 0
     eventNominalCashOption: 0

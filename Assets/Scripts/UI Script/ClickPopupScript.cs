@@ -9,17 +9,23 @@ public class ClickPopupScript : MonoBehaviour, IPointerClickHandler
     {
         if (PackageManager.Instance.currentState == CourierState.OnLocation && gameObject.name.Equals("AddressPinpoint")) return;
 
-        if (objectYangMuncul == null)
+        transform.parent.SetAsLastSibling();
+
+        AddressUIScript addressUI = GetComponentInParent<AddressUIScript>();
+        if (addressUI != null)
         {
-            Debug.Log("[ClickPopup] Masukkin dulu objek yang mau dimunculin");
+            addressUI.OpenModal();
             return;
         }
 
-        objectYangMuncul.SetActive(true);
-        transform.parent.SetAsLastSibling();
-        Time.timeScale = 0f; //ngepause pas modalnya muncul ntar diatur atur lagi aja klo misal gak perlu
-        Debug.Log($"[ClickPopup] Tampilan {objectYangMuncul} muncul");
+        EventUIScript eventUI = GetComponentInParent<EventUIScript>();
+        if (eventUI != null)
+        {
+            eventUI.OpenModal();
+            return;
+        }
 
-        AudioManager.instance.PlayAudio(SoundType.Menu);
+        if (objectYangMuncul != null) objectYangMuncul.SetActive(true);
+        Time.timeScale = 0f;
     }
 }

@@ -18,15 +18,15 @@ MonoBehaviour:
     of hardcore Wotas aggressively swinging lightsticks. There\u2019s literally an
     idol group performing on top of a moving train. Absolute cinema."
   eventOptions:
-  - eventTextOption: Become a temporary Wota and enjoy the free concert (Auto-success)
+  - eventTextOption: 'Become a temporary Wota and enjoy the free concert '
     optionType: 2
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Plow through the sweaty crowd like a bulldozer (Strength)
+  - eventTextOption: 'Plow through the sweaty crowd like a bulldozer [Strength]'
     optionType: 0
     eventStatsNeeded: 0
     eventNominalCashOption: 0
-  - eventTextOption: Offer a VIP GoRide service to escape the moshpit for cash (Charisma)
+  - eventTextOption: 'Offer a VIP GoRide service to escape the moshpit for cash [Charisma]'
     optionType: 0
     eventStatsNeeded: 2
     eventNominalCashOption: 0

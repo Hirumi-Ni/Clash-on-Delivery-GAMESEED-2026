@@ -43,7 +43,7 @@ public class PackageSpawner : MonoBehaviour
         if (pinPoint != null && completeButton != null)
         {
             pinPoint.localPosition = dataPaket.addressLocationTransform + new Vector3(0, 50f, 0); // Set posisi child sesuai data dari SOAddress
-            completeButton.localPosition = dataPaket.addressLocationTransform; // Set posisi child sesuai data dari SOAddress
+            completeButton.localPosition = dataPaket.addressLocationTransform + new Vector3(0, 40f, 0); // Set posisi child sesuai data dari SOAddress
         }
         else
         {

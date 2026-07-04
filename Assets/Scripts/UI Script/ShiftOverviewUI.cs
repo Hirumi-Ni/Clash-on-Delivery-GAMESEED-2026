@@ -85,7 +85,7 @@ public class ShiftOverviewUI : MonoBehaviour
     public void OnKonfirmasiButtonClicked()
     {
         shiftOverviewPanel.SetActive(false);
-        GameManager.instance.ChangeScene("MainMenu");
+        GameManager.instance.ChangeScene("CreditScene");
         // Tempat menaruh logika transisi scene atau reset state ronde baru, contoh:
         // EventHandler.OnResultConfirmed?.Invoke();
     }

@@ -1,4 +1,6 @@
+using DG.Tweening;
 using System;
+using TMPro;
 using UnityEngine;
 
 public class LevelManager : MonoBehaviour
@@ -18,6 +20,10 @@ public class LevelManager : MonoBehaviour
     [Header("debug di Inspector)")]
     [SerializeField] private int currentLevel = 1;
     [SerializeField] private int currentXP = 0;
+
+    [Header("Text Modal")]
+    [SerializeField] private GameObject levelPopUpPrefab;
+    [SerializeField] private Transform popupCanvasParent;
 
     public int CurrentLevel => currentLevel;
 
@@ -65,6 +71,26 @@ public class LevelManager : MonoBehaviour
         }
 
         AudioManager.instance.PlayAudio(SoundType.Upgrade);
+
+        ShowPopUp();
+
         EventHandler.WhenLevelUp(currentLevel);
     }
+
+    private void ShowPopUp()
+    {
+        GameObject popUpText = Instantiate(levelPopUpPrefab, popupCanvasParent);
+
+        RectTransform rect = popUpText.GetComponent<RectTransform>();
+        CanvasGroup canvas = popUpText.GetComponent<CanvasGroup>();
+
+        canvas.alpha = 1f;
+
+        Sequence seq = DOTween.Sequence();
+
+        seq.Join(rect.DOAnchorPosY(120f, 1f).SetEase(Ease.OutQuad));
+        seq.Join(canvas.DOFade(0f, 1f));
+        seq.OnComplete(() => {Destroy(popUpText);});
+    }
 }
+
