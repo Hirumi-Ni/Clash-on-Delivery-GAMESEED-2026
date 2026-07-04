@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e46b03d44f18ab428cc0fa17e320a6d, type: 3}
+  m_Name: Rumah Pak Kung
+  m_EditorClassIdentifier: Assembly-CSharp::SOAddress
+  addressGenderSprite: {fileID: 1752956128641670933, guid: bcc1da2e170db954f96251eeaf4e2916, type: 3}
+  addressPerson: Cah Kang Kung
+  addressPackageTitle: Makanan Khas Tionghoa China
+  addressDetail: Jl. Bundaran Pesawat
+  addressDistance: 10 KM
+  addressLocation: 5
+  addressLocationTransform: {x: -174, y: 408, z: 0}
+  addressDeliveryTimer: 70
+  addressTrailPrefab: {fileID: 5625205879604115402, guid: d44fd6513a7f9fa49b27f3362fca9ecd, type: 3}
+  addressGainXpAmount: 24
+  addressGainCashAmount: 3000
+  addressLifespanAmount: 10
+  addressFixedEvent: {fileID: 0}

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e46b03d44f18ab428cc0fa17e320a6d, type: 3}
+  m_Name: Rumah Pak Yanto
+  m_EditorClassIdentifier: Assembly-CSharp::SOAddress
+  addressGenderSprite: {fileID: 1752956128641670933, guid: bcc1da2e170db954f96251eeaf4e2916, type: 3}
+  addressPerson: Bahlil Lahadalia
+  addressPackageTitle: Minyak Sawit Asli
+  addressDetail: Jl. Soekarno Hatta
+  addressDistance: 500 KM
+  addressLocation: 10
+  addressLocationTransform: {x: 525, y: 410, z: 0}
+  addressDeliveryTimer: 110
+  addressTrailPrefab: {fileID: 4079910052560068713, guid: 4a2f251d3224d15449a0b59a08c89882, type: 3}
+  addressGainXpAmount: 80
+  addressGainCashAmount: 19000
+  addressLifespanAmount: 10
+  addressFixedEvent: {fileID: 0}

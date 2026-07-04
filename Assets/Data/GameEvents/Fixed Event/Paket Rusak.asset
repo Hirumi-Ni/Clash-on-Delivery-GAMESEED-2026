@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
+  m_Name: Paket Rusak
+  m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
+  eventTitle: Damaged Package
+  eventDescription: On the way to Andi's house, the road was damaged, resulting in
+    the package being damaged.
+  eventOptions:
+  - eventTextOption: 'Apologize to customer [Charisma]'
+    optionType: 0
+    eventStatsNeeded: 2
+    eventNominalCashOption: 0
+  - eventTextOption: 'Pretend not to know [Luck]'
+    optionType: 0
+    eventStatsNeeded: 4
+    eventNominalCashOption: 0
+  - eventTextOption: Fix it with duct tape
+    optionType: 1
+    eventStatsNeeded: 0
+    eventNominalCashOption: 15000
+  - eventTextOption: Surrender professionally
+    optionType: 2
+    eventStatsNeeded: 3
+    eventNominalCashOption: 0
+  - eventTextOption: Leave the package behind
+    optionType: 3
+    eventStatsNeeded: 0
+    eventNominalCashOption: 0
+  eventSuccessSprite: {fileID: 6687945718050287651, guid: 8318d18f561fc634d85287c8dc3a8a80, type: 3}
+  eventSuccessDescription: Randy manage to handle the broken package for a while.
+  eventSuccessGainXpAmount: 20
+  eventGainCashAmount: 0
+  eventSuccessMood: 3
+  eventFailedSprite: {fileID: -117739505084656687, guid: 02ba71fcf49d3a74e9facc3b7d1f6a28, type: 3}
+  eventFailedDescription: Randy failed to handle the broken package and get scolded.
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 35000
+  eventFailTimePenaltyMinutes: 5
+  eventFailedMood: 0

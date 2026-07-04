@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
+  m_Name: Dimaki Bu Indah
+  m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
+  eventTitle: Scolded by Mrs. Indah
+  eventDescription: On the way to Mrs. Indah's location, Randy stopped at a warung
+    for a bit to eat. Mrs. Indah complained about the long delivery time.
+  eventOptions:
+  - eventTextOption: Just sit through the rant until she's done
+    optionType: 2
+    eventStatsNeeded: 1
+    eventNominalCashOption: 0
+  - eventTextOption: 'Say sorry a million times [Charisma]'
+    optionType: 0
+    eventStatsNeeded: 2
+    eventNominalCashOption: 0
+  - eventTextOption: 'Persuade her to be patient [Survival]'
+    optionType: 0
+    eventStatsNeeded: 1
+    eventNominalCashOption: 0
+  - eventTextOption: Give a shipping discount
+    optionType: 1
+    eventStatsNeeded: 0
+    eventNominalCashOption: 10000
+  - eventTextOption: Fight back
+    optionType: 3
+    eventStatsNeeded: 0
+    eventNominalCashOption: 0
+  eventSuccessSprite: {fileID: 6687945718050287651, guid: 8318d18f561fc634d85287c8dc3a8a80, type: 3}
+  eventSuccessDescription: Randy is patient and professional in dealing with Mrs.
+    Indah's nagging.
+  eventSuccessGainXpAmount: 15
+  eventGainCashAmount: 0
+  eventSuccessMood: 3
+  eventFailedSprite: {fileID: -117739505084656687, guid: 02ba71fcf49d3a74e9facc3b7d1f6a28, type: 3}
+  eventFailedDescription: Randy failed to calm Mrs. Indah down, Mrs. Indah became
+    even angrier.
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 0
+  eventFailTimePenaltyMinutes: 10
+  eventFailedMood: 0

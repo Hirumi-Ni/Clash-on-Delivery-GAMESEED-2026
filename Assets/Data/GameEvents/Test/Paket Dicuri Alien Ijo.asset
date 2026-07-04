@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb6980dbc9d60024e8efcb2fb501c190, type: 3}
+  m_Name: Paket Dicuri Alien Ijo
+  m_EditorClassIdentifier: Assembly-CSharp::SOGameEvents
+  eventImage: {fileID: -2636805811141300662, guid: 615016a754d2d1b49988ba8b027d114b, type: 3}
+  eventTitle: Paket Dicuri Alien Ijo
+  eventDescription: Tiba-tiba ada UFO turun di tengah jalan di depan randy dan ambil
+    paketnya
+  eventOptions:
+  - eventTextOption: 'Kejar UFO [Strength]'
+    optionType: 0
+    eventStatsNeeded: 0
+    eventNominalCashOption: 0
+  - eventTextOption: 'Adu Kecerdasan [Intelligent]'
+    optionType: 0
+    eventStatsNeeded: 3
+    eventNominalCashOption: 0
+  - eventTextOption: Pasrah
+    optionType: 3
+    eventStatsNeeded: 2
+    eventNominalCashOption: 0
+  eventSuccessSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
+  eventSuccessDescription: Kamu berhasil merebut paketnya dari si Alien
+  eventSuccessGainXpAmount: 30
+  eventGainCashAmount: 22000
+  eventSuccessMood: 2
+  eventFailedSprite: {fileID: -4288344199647211769, guid: 2fd80142737aba248893708c7b6cdd40, type: 3}
+  eventFailedDescription: Yah paket kamu dicuri selamanya, kamu kembali ke hub buat
+    ambil paket lagi
+  eventFailGainXpAmount: 5
+  eventLoseCashAmount: 10000
+  eventFailTimePenaltyMinutes: 10
+  eventFailedMood: 5
